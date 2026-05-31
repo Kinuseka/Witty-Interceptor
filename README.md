@@ -40,5 +40,3 @@ Setting this up is quick and easy! Because this is a utility tool, you'll want t
 1. Open the portal and use it as usual.
 2. Click the extension icon when the toolbar badge shows `!`.
 3. Expand a row to view decrypted request and response JSON.
-
----
