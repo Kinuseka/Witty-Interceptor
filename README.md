@@ -8,10 +8,9 @@ Have you ever wondered what's actually happening under the hood when your studen
 
 ## Key Features
 
-*   **Real-Time Decryption:** Automatically decrypts AES-256-CBC encrypted requests and responses as you browse.
-*   **Detached UI Panel:** Tired of popup windows closing when you click away? Open the UI in a dedicated, resizable window that stays put and appends new captures on the fly.
-*   **Smart Auto-Refresh:** New captures show up instantly in the detached panel without resetting your scroll position or interrupting your flow.
-*   **Local Storage Safeguard:** Keeps a rolling history of your last 20 captures so you don't clutter your browser storage.
+*   **Intercept:** Captures API traffic while you use the student portal.
+*   **Decrypt:** Unpacks encrypted request and response payloads automatically.
+*   **Inspect:** Browse formatted JSON in the popup or detached panel.
 
 ---
 
@@ -40,7 +39,7 @@ Setting this up is quick and easy! Because this is a utility tool, you'll want t
 
 1.  Head over to the student portal and browse as you normally would.
 2.  Behind the scenes, when the portal fires off requests to the monitored API hosts, Witty Interceptor will grab them.
-3.  Keep an eye on the toolbar icon—a small red badge with an `!` will appear to let you know a new capture has been recorded!
+3.  Keep an eye on the toolbar icon. A small badge with an `!` will appear when a new capture is recorded.
 4.  Click the extension icon to view the list of captures, and simply click a row to expand and view the beautifully formatted, decrypted Request and Response JSON.
 
 ### Pro-Tip: Use the Detached Window!
