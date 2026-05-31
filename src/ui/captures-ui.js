@@ -57,7 +57,7 @@ var WtiView = (function () {
 
     function showEmptyState() {
       listEl.innerHTML = '<li class="empty-state">Waiting for activity…</li>';
-      statusEl.textContent = 'No entries yet. Visit the student portal and use the site.';
+      statusEl.textContent = 'No entries yet. Visit the portal and use the site.';
     }
 
     function createRowElement(row) {

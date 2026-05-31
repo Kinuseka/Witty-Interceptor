@@ -2,7 +2,7 @@
   "manifest_version": 2,
   "name": "Witty Interceptor",
   "version": "1.0.6",
-  "description": "Utility panel for student portal activity",
+  "description": "Utility panel for portal activity",
   "permissions": [
     "storage"
   ],

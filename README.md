@@ -1,16 +1,16 @@
 # Witty Interceptor
 
-Have you ever wondered what's actually happening under the hood when your student portal loads? 
+For stuff that you might need on reverse engineering on a certain portal.
 
-**Witty Interceptor** is a lightweight, developer-friendly browser extension built to intercept, decrypt, and display API traffic on the student portal in real-time. Whether you are debugging integration issues, analyzing network payloads, or just curious about how the portal communicates, this tool gives you a clean, front-row seat to the decrypted data.
+**Witty Interceptor** is a lightweight, developer-friendly browser extension built to intercept, decrypt, and display API traffic on the portal in real-time. Whether you are debugging integration issues, analyzing network payloads, or just curious about how the portal communicates, this tool gives you a clean, front-row seat to the decrypted data.
 
 ---
 
 ## Key Features
 
-*   **Intercept:** Captures API traffic while you use the student portal.
+*   **Intercept:** Captures API traffic while you use the portal.
 *   **Decrypt:** Unpacks encrypted request and response payloads automatically.
-*   **Inspect:** Browse formatted JSON in the popup or detached panel.
+*   **Inspect:** Browse formatted JSON in the extension popup.
 
 ---
 
@@ -37,29 +37,8 @@ Setting this up is quick and easy! Because this is a utility tool, you'll want t
 
 ## How to Use
 
-1.  Head over to the student portal and browse as you normally would.
-2.  Behind the scenes, when the portal fires off requests to the monitored API hosts, Witty Interceptor will grab them.
-3.  Keep an eye on the toolbar icon. A small badge with an `!` will appear when a new capture is recorded.
-4.  Click the extension icon to view the list of captures, and simply click a row to expand and view the beautifully formatted, decrypted Request and Response JSON.
-
-### Pro-Tip: Use the Detached Window!
-Browser popup menus are notorious for closing the second you click anywhere else on the page. To avoid this frustration:
-*   Click **Open detached window** at the top of the popup UI.
-*   This spawns a standalone window that you can resize, move to another monitor, or pin side-by-side with your browser.
-*   If you click **Open detached window** again, the extension will simply bring your existing panel to the front instead of opening a duplicate.
-*   Use **Clear history** at any point to reset your stored captures (we keep a maximum of 20 captures to stay lightweight).
+1. Open the portal and use it as usual.
+2. Click the extension icon when the toolbar badge shows `!`.
+3. Expand a row to view decrypted request and response JSON.
 
 ---
-
-## Under the Hood
-
-Curious about how the magic happens? Here's the technical breakdown:
-
-1.  **Early Injection:** A script is injected into the page context at `document_start`. This script wraps the browser's native `fetch` and `XMLHttpRequest` objects, catching the outgoing and incoming payloads before the page even notices.
-2.  **Background Bridge:** Captured API payloads are securely passed from the content script context to the extension background page.
-3.  **Cryptographic Decryption:**
-    *   **Requests:** Intercepts JSON structures formatted as `{"encrypted":"..."}` and decrypts them using `SERVER_PASS`.
-    *   **Responses:** Decrypts raw base64 response bodies using `SERVER_PASS`.
-    *   *Implementation:* Uses the browser's native **Web Crypto API** for AES-256-CBC decryption. If standard PKCS7 padding remains post-decryption, the decrypt helper cleans it up.
-4.  **Config Sync:** Decryption keys are stored in `src/config.js` (obfuscated, not plain text) and align with the keys used by the main WISE application.
-
