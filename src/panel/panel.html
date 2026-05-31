@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Witty Interceptor — Panel</title>
+  <link rel="stylesheet" href="../ui/captures-ui.css">
+</head>
+<body class="mode-panel">
+  <header>
+    <h1>Witty Interceptor</h1>
+    <p class="subtitle">Detached panel - stays open while you use the page</p>
+    <p class="hint">This window does not close when you click the website. Pin it or resize as needed.</p>
+  </header>
+  <div class="toolbar">
+    <button type="button" id="btn-refresh">Refresh</button>
+    <button type="button" id="btn-clear" class="danger">Clear history</button>
+    <label class="auto-refresh">
+      <input type="checkbox" id="auto-refresh" checked>
+      Auto-refresh
+    </label>
+  </div>
+  <div id="status" class="status">Loading…</div>
+  <ul id="capture-list" class="capture-list"></ul>
+  <script src="../ui/captures-ui.js"></script>
+  <script src="panel.js"></script>
+</body>
+</html>

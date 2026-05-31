@@ -1,0 +1,35 @@
+﻿{
+  "manifest_version": 2,
+  "name": "Witty Interceptor",
+  "version": "1.0.6",
+  "description": "Utility panel for student portal activity",
+  "permissions": [
+    "storage"
+  ],
+  "background": {
+    "scripts": ["src/config.js", "src/crypto.js", "src/background.js"],
+    "persistent": true
+  },
+  "browser_action": {
+    "default_popup": "src/popup/popup.html",
+    "default_title": "Witty Interceptor",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*"],
+      "js": ["src/config.js", "src/content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "web_accessible_resources": ["src/injected.js"],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

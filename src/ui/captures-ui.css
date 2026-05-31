@@ -1,0 +1,204 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 12px;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  font-size: 13px;
+  color: #1e293b;
+  background: #f8fafc;
+}
+
+body.mode-popup {
+  width: 420px;
+  max-height: 560px;
+  overflow-y: auto;
+}
+
+body.mode-panel {
+  min-height: 100vh;
+  overflow-y: auto;
+}
+
+header h1 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+  align-items: center;
+}
+
+.toolbar label.auto-refresh {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #64748b;
+  margin-left: auto;
+}
+
+button {
+  padding: 6px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+button:hover {
+  background: #f1f5f9;
+}
+
+button.primary {
+  color: #1d4ed8;
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+button.danger {
+  color: #b91c1c;
+  border-color: #fecaca;
+}
+
+.status {
+  font-size: 12px;
+  color: #64748b;
+  margin-bottom: 8px;
+}
+
+.capture-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.capture-item {
+  background: #fff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  margin-bottom: 8px;
+  overflow: hidden;
+}
+
+.capture-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.capture-header:hover {
+  background: #f8fafc;
+}
+
+.capture-meta {
+  font-size: 11px;
+  color: #64748b;
+  text-align: right;
+  max-width: 55%;
+}
+
+.capture-method {
+  font-weight: 600;
+  color: #2563eb;
+  margin-right: 6px;
+}
+
+.capture-path {
+  display: block;
+  font-size: 10px;
+  color: #94a3b8;
+  font-weight: normal;
+  margin-top: 2px;
+  word-break: break-all;
+}
+
+.capture-status {
+  font-weight: 500;
+}
+
+.capture-status.ok {
+  color: #15803d;
+}
+
+.capture-status.err {
+  color: #b91c1c;
+}
+
+.capture-body {
+  display: none;
+  padding: 0 10px 10px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.capture-item.open .capture-body {
+  display: block;
+}
+
+.section-title {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  margin: 10px 0 4px;
+}
+
+.section-title:first-child {
+  margin-top: 8px;
+}
+
+pre.json-block {
+  margin: 0;
+  padding: 8px;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 6px;
+  font-size: 11px;
+  line-height: 1.4;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 280px;
+  overflow-y: auto;
+}
+
+body.mode-panel pre.json-block {
+  max-height: 400px;
+}
+
+.error-box {
+  color: #b91c1c;
+  font-size: 11px;
+  margin: 4px 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 24px 12px;
+  color: #64748b;
+  font-size: 12px;
+}
+
+.hint {
+  font-size: 11px;
+  color: #64748b;
+  margin: 0 0 8px;
+}
